@@ -120,15 +120,36 @@ abstract class GeneratedApiTestCase extends TestCase
 
         $request = $api->{$requestBuilder}(...$args);
         $body = (string) $request->getBody();
+        $path = $request->getUri()->getPath();
+        $query = $request->getUri()->getQuery();
 
         $this->assertNotSame('', $request->getMethod());
-        $this->assertStringStartsWith('/api/v1/', $request->getUri()->getPath());
-        $this->assertStringNotContainsString('{', $request->getUri()->getPath());
+        $this->assertStringStartsWith('/api/v1/', $path);
+        $this->assertStringNotContainsString('{', $path);
         $this->assertSame('test-api-key', $request->getHeaderLine('X-API-Key'));
+        $this->assertNotSame('', $request->getHeaderLine('Accept'));
 
         if ($body !== '') {
             $decoded = json_decode($body, true);
             $this->assertIsArray($decoded);
+            $this->assertStringContainsString('application/json', $request->getHeaderLine('Content-Type'));
+        }
+
+        if ($query !== '') {
+            parse_str($query, $parsedQuery);
+            $this->assertIsArray($parsedQuery);
+        }
+
+        foreach ($args as $arg) {
+            if (!is_string($arg)) {
+                continue;
+            }
+            if (str_contains($arg, '/')) {
+                $this->assertFalse(str_contains($path, $arg), 'Raw slash-containing value should be URL-encoded in path.');
+            }
+            if (str_contains($arg, ' ')) {
+                $this->assertFalse(str_contains($path, $arg), 'Raw space-containing value should be URL-encoded in path.');
+            }
         }
     }
 
@@ -149,6 +170,7 @@ abstract class GeneratedApiTestCase extends TestCase
 
         $this->assertSame(200, $statusCode);
         $this->assertIsArray($headers);
+        $this->assertTrue($data === null || is_array($data) || is_object($data));
         $this->assertCount(1, $history);
         $this->assertSame('test-api-key', $history[0]['request']->getHeaderLine('X-API-Key'));
     }
@@ -181,6 +203,7 @@ abstract class GeneratedApiTestCase extends TestCase
             $this->assertSame(500, $exception->getCode());
             $this->assertSame(['req-500'], $exception->getResponseHeaders()['x-request-id']);
             $this->assertStringContainsString('server error', (string) $exception->getResponseBody());
+            $this->assertStringContainsString('/api/v1/', $exception->getMessage());
         }
     }
 }
