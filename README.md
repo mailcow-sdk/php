@@ -1,5 +1,22 @@
 # OpenAPIClient-php
 
+## Installation
+
+### Requirements
+
+-   PHP 8.1+
+-   Composer
+-   ext-json
+-   ext-curl
+
+### Composer
+
+``` bash
+composer require zpmlabs/mailcow-sdk
+```
+
+Then run `composer install`
+
 ## CI
 - GitHub Actions workflow: `.github/workflows/ci.yml`
 - Runs on pushes and pull requests targeting `main`
@@ -18,24 +35,6 @@ In order to use this API you have to create a API key and add your IP address to
 There are two types of API keys
   - The read only key can only be used for all get endpoints
   - The read write key can be used for all endpoints
-
-
-## Installation & Usage
-
-### Requirements
-
--   PHP 8.1+
--   Composer
--   ext-json
--   ext-curl
-
-### Composer
-
-``` bash
-composer require zpmlabs/mailcow-sdk
-```
-
-Then run `composer install`
 
 ## Getting Started
 
