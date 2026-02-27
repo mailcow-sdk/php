@@ -4,6 +4,13 @@
 - GitHub Actions workflow: `.github/workflows/ci.yml`
 - Runs on pushes and pull requests targeting `main`
 
+## Testing
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
 mailcow is complete e-mailing solution with advanced antispam, antivirus, nice UI and API.
 
 In order to use this API you have to create a API key and add your IP address to the whitelist of allowed IPs this can be done by logging into the Mailcow UI using your admin account, then go to Configuration > Access > Edit administrator details > API. There you will find a collapsed API menu.
