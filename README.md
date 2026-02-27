@@ -1,4 +1,4 @@
-# OpenAPIClient-php
+# MailCow SDK for PHP
 
 ## Installation
 
