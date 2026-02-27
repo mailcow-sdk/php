@@ -24,46 +24,23 @@ There are two types of API keys
 
 ### Requirements
 
-PHP 8.1 and later.
+-   PHP 8.1+
+-   Composer
+-   ext-json
+-   ext-curl
 
 ### Composer
 
-To install the bindings via [Composer](https://getcomposer.org/), add the following to `composer.json`:
-
-```json
-{
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/GIT_USER_ID/GIT_REPO_ID.git"
-    }
-  ],
-  "require": {
-    "GIT_USER_ID/GIT_REPO_ID": "*@dev"
-  }
-}
+``` bash
+composer require zpmlabs/mailcow-sdk
 ```
 
 Then run `composer install`
 
-### Manual Installation
-
-Download the files and include `autoload.php`:
-
-```php
-<?php
-require_once('/path/to/OpenAPIClient-php/vendor/autoload.php');
-```
-
 ## Getting Started
 
-Please follow the [installation procedure](#installation--usage) and then run the following:
-
 ```php
 <?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
 
 // Configure API key authorization: ApiKeyAuth
 $config = ZPMLabs\MailcowSdk\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
